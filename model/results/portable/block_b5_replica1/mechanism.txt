@@ -1,0 +1,23 @@
+Blocks of 5 variables (4 blocks), w = 1, T = 50, replica landscapes 0-99, 20 pairs; mean per landscape, 95% bootstrap interval over landscapes.
+
+Per message with an effect (within B), the receiver:
+  C(6):
+    solved blocks before                            0.86 [0.81; 0.91]
+    lost                                            0.11 [0.10; 0.11]
+    gained                                          0.14 [0.13; 0.14]
+    solved by the sender and new to the receiver    1.68 [1.64; 1.72]
+    of these, arrived whole                         0.13 [0.12; 0.14]
+  TP:
+    solved blocks before                            0.75 [0.70; 0.80]
+    lost                                            0.22 [0.20; 0.23]
+    gained                                          1.36 [1.32; 1.41]
+    solved by the sender and new to the receiver    1.36 [1.32; 1.41]
+    of these, arrived whole                         1.36 [1.32; 1.41]
+
+Per pair: success within B | messages with an effect within B | blocks solved by at least one of the two (best points) at B | blocks of the better of the two at B
+  S     0.56 [0.53; 0.60]  |  0.00 [0.00; 0.00]  |  3.14 [3.05; 3.22]  |  2.79 [2.69; 2.88]
+  C(6)  0.71 [0.68; 0.73]  |  17.31 [16.64; 17.95]  |  3.07 [2.97; 3.16]  |  2.95 [2.85; 3.05]
+  TP    0.63 [0.60; 0.66]  |  3.98 [3.90; 4.06]  |  2.80 [2.70; 2.90]  |  2.80 [2.70; 2.90]
+  C(6) - TP: success 0.08 [0.05; 0.10], blocks of the pair 0.27 [0.22; 0.32], blocks of the better 0.15 [0.11; 0.20]
+  C(6) - S: success 0.14 [0.12; 0.17], blocks of the pair -0.07 [-0.11; -0.04], blocks of the better 0.16 [0.12; 0.20]
+  TP - S: success 0.07 [0.04; 0.10], blocks of the pair -0.34 [-0.39; -0.30], blocks of the better 0.01 [-0.03; 0.04]

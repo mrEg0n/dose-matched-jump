@@ -1,0 +1,42 @@
+Fragments of solved blocks. Block family, replica, w = 1, T = 50, s = 3, landscapes 0-99 x 20 pairs, C(6) and V(6), events within B = 2800 pair evaluations. Means over landscapes of the per-landscape mean (blocks or events pooled over pairs); 95% bootstrap over landscapes (4000, seed 0); C - V paired within landscape. n = landscapes with data.
+Check: success of C(6), V(6) per landscape equal to per_landscape.json in 200 of 200; block counts per pair of C(6) equal to mechanism.json in 100 of 100 landscapes.
+
+Events: C(6) 34618, V(6) 33650; blocks unsolved before an event: C(6) 109965, V(6) 112438.
+
+1. Change of distance caused by the event (after - before), blocks unsolved before:
+   C(6), touched, solved in the sender (by construction <= 0: copied values are solved values): -1.30 [-1.31; -1.29]   (36871 blocks, n = 100)
+   C(6), touched, not solved in the sender: +0.08 [+0.04; +0.12]   (21964 blocks, n = 100)
+   C(6), touched, all: -0.80 [-0.83; -0.78]   (58835 blocks, n = 100)
+   V(6), touched by the jump: -0.15 [-0.17; -0.13]   (53969 blocks, n = 100)
+   paired: (C(6) touched, solved in the sender) - (V(6) touched): -1.15 [-1.17; -1.13]   (n = 100)
+   Blocks per event (among blocks unsolved before) that get closer | farther:
+     C(6): closer 1.32 [1.31; 1.34]   farther 0.28 [0.27; 0.30]
+     V(6): closer 0.81 [0.79; 0.84]   farther 0.62 [0.60; 0.63]
+     C(6) - V(6), closer: +0.51 [+0.48; +0.54]
+     C(6) - V(6), farther: -0.33 [-0.35; -0.31]
+
+2. Probability (%) of completing the block before the next exchange, by distance after the event (touched blocks):
+   d after               C(6) solved in sender                C(6) all touched                    V(6) touched         C(6) all touched - V(6)
+         0    100.0 [100.0; 100.0] ( 4397, 100)    100.0 [100.0; 100.0] ( 4588, 100)    100.0 [100.0; 100.0] (  922, 100)         +0.0 [+0.0; +0.0] (100)
+         1       48.1 [46.6; 49.9] (15131, 100)       47.4 [45.8; 49.0] (17235, 100)       45.1 [43.5; 46.8] ( 7558, 100)         +2.3 [+0.9; +3.8] (100)
+         2       23.9 [22.2; 25.7] (12034, 100)       23.0 [21.4; 24.7] (17435, 100)       26.9 [25.0; 28.8] (14780, 100)         -3.9 [-4.9; -2.8] (100)
+         3       14.0 [12.3; 15.9] ( 4738, 100)        10.8 [9.7; 12.0] (12983, 100)       12.1 [11.0; 13.1] (19209, 100)         -1.2 [-2.1; -0.4] (100)
+         4         6.9 [4.0; 10.4] (  571,  85)          5.2 [4.4; 6.2] ( 5393, 100)          6.2 [5.5; 7.0] ( 9380, 100)         -1.0 [-1.9; +0.1] (100)
+         5          nan [nan; nan] (    0,   0)          2.5 [1.3; 4.1] ( 1201,  97)          2.1 [1.3; 2.9] ( 2120, 100)         +0.4 [-0.9; +1.9] ( 97)
+   (blocks, landscapes) in brackets; d after = 0: the block is solved right after the event
+
+3. Baseline: probability (%) of completing before the next exchange for blocks NOT touched by the event, by distance (unchanged by the event):
+         d                            C(6)                            V(6)                     C(6) - V(6)
+         1       71.3 [68.5; 73.9] ( 4805, 100)       68.9 [66.0; 71.7] ( 3782, 100)         +2.4 [+0.3; +4.5] (100)
+         2       12.6 [11.3; 14.1] (19813, 100)       11.9 [10.8; 13.0] (20486, 100)         +0.7 [-0.2; +1.5] (100)
+         3          5.2 [4.6; 5.8] (15853, 100)          4.8 [4.3; 5.2] (20129, 100)         +0.4 [-0.1; +1.1] (100)
+         4          2.5 [1.8; 3.4] ( 9153, 100)          2.2 [1.8; 2.6] (11860, 100)         +0.3 [-0.4; +1.2] (100)
+         5          1.8 [0.6; 3.5] ( 1506,  93)          1.1 [0.4; 2.0] ( 2212,  97)         +0.9 [-0.2; +2.3] ( 93)
+       all       14.2 [13.0; 15.5] (51130, 100)       10.9 [10.0; 11.7] (58469, 100)         +3.3 [+2.8; +3.9] (100)
+
+4. Blocks solved in the best point of each agent at B, C(6): origin of the last onset (%):
+   11174 blocks (both agents of each pair, all pairs)
+   fragment, completed within one exchange    20.8 [20.2; 21.5]   (2329 blocks)
+   arrived whole                              6.2 [5.7; 6.7]   (682 blocks)
+   whole from an unsolved sender              0.4 [0.3; 0.5]   (42 blocks)
+   without fragment                           72.6 [71.8; 73.3]   (8121 blocks)

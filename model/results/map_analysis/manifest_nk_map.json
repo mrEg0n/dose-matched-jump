@@ -1,0 +1,122 @@
+{
+ "phase": 1,
+ "landscapes_per_cell": 200,
+ "pairs": 20,
+ "started": "2026-12-02 13:16:25",
+ "sha256": {
+  "core.c": "1108c9272d9223a7",
+  "nk.py": "0082e6c553c2cd42",
+  "nk_map.py": "da4b79fad83e39cb"
+ },
+ "cells": {
+  "26,8": {
+   "B": 8000,
+   "L": 66,
+   "n_conditions": 199,
+   "excluded_T": [],
+   "single_share": 0.0,
+   "cpu_seconds_per_landscape": 8.49,
+   "saved": "13:22:33"
+  },
+  "26,12": {
+   "B": 8000,
+   "L": 59,
+   "n_conditions": 199,
+   "excluded_T": [],
+   "single_share": 0.0,
+   "cpu_seconds_per_landscape": 8.66,
+   "saved": "13:24:56"
+  },
+  "22,4": {
+   "B": 4000,
+   "L": 56,
+   "n_conditions": 235,
+   "excluded_T": [],
+   "single_share": 0.8,
+   "cpu_seconds_per_landscape": 1.98,
+   "saved": "13:25:29"
+  },
+  "22,6": {
+   "B": 4000,
+   "L": 55,
+   "n_conditions": 235,
+   "excluded_T": [],
+   "single_share": 0.14,
+   "cpu_seconds_per_landscape": 2.05,
+   "saved": "13:26:04"
+  },
+  "22,8": {
+   "B": 4000,
+   "L": 53,
+   "n_conditions": 424,
+   "excluded_T": [],
+   "single_share": 0.0,
+   "cpu_seconds_per_landscape": 3.58,
+   "saved": "13:27:12"
+  },
+  "22,10": {
+   "B": 4000,
+   "L": 50,
+   "n_conditions": 424,
+   "excluded_T": [],
+   "single_share": 0.0,
+   "cpu_seconds_per_landscape": 3.65,
+   "saved": "13:28:14"
+  },
+  "22,12": {
+   "B": 4000,
+   "L": 47,
+   "n_conditions": 235,
+   "excluded_T": [],
+   "single_share": 0.0,
+   "cpu_seconds_per_landscape": 2.35,
+   "saved": "13:28:45"
+  },
+  "18,8": {
+   "B": 2000,
+   "L": 40,
+   "n_conditions": 172,
+   "excluded_T": [
+    [
+     "B5",
+     320
+    ]
+   ],
+   "single_share": 0.0,
+   "cpu_seconds_per_landscape": 0.48,
+   "saved": "13:28:51"
+  },
+  "14,6": {
+   "B": 1000,
+   "L": 31,
+   "n_conditions": 154,
+   "excluded_T": [
+    [
+     "B5",
+     248
+    ]
+   ],
+   "single_share": 0.46,
+   "cpu_seconds_per_landscape": 0.2,
+   "saved": "13:28:54"
+  },
+  "14,8": {
+   "B": 1000,
+   "L": 29,
+   "n_conditions": 154,
+   "excluded_T": [
+    [
+     "B5",
+     232
+    ]
+   ],
+   "single_share": 0.035,
+   "cpu_seconds_per_landscape": 0.19,
+   "saved": "13:28:58"
+  }
+ },
+ "status": "complete",
+ "finished": "2026-12-02 13:28:58",
+ "seconds_calibration": 206,
+ "seconds_total": 752
+}

@@ -1,0 +1,90 @@
+READINGS WRITTEN BEFORE LAUNCHING (calibration check, 18 Nov 2026)
+No communication result had been seen at the time of writing.
+
+Prototype: S, A, C(m), V(m), T according to the protocol, sec. 3. Cells: N=22 with K=4,6,8,10,12
+(s=3,T=50,B=4000); (14,6,s2,T32,B1000); (18,8,s2,T41,B2000); (26,12,s4,T59,B8000).
+Calibration of the protocol: 40 landscapes, S, grid 0.005, median closest to B.
+The pairs per landscape are not specified in the protocol: I assume 20.
+
+E1. Does the calibration reach its aim on S?
+ Outcomes: (a) S succeeds within B in 45-55% on new landscapes in every cell -> the minimum aim is reached.
+        (b) outside 45-55% in some cell -> grid or calibration noise too coarse.
+
+E2. Heterogeneity across landscapes with a single h* per cell.
+ Outcomes: (a) share of landscapes with S <=10% or >=90% within B below 10% -> a single h* is fine.
+        (b) above 25% -> the "equal difficulty" holds only on average: the cell mixes easy and
+            impossible landscapes; a threshold per landscape is justified.
+        (c) in between -> moderate defect; E5 decides.
+
+E3. Does the fallback trigger?
+ Outcomes: (a) never in the cells of the protocol -> inert rule, irrelevant.
+        (b) it triggers in some cell -> that cell has a different B and T grid: comparison across K compromised.
+
+E4. Does the optimum depend on the chosen level of difficulty?
+ m-hat, T-hat are recomputed on the same runs with thresholds equivalent to median S = B/2, B, 2B.
+ Outcomes: (a) m-hat (and the set within 5 points) stable -> the choice of B and of S has little influence.
+        (b) m-hat shifts with difficulty within the same K -> a shift with K may reflect
+            the calibration: the optimum must be reported at several levels of difficulty.
+
+E5. Single threshold against threshold per landscape and against a fixed number of summit points.
+ Outcomes: (a) same m-hat and same variance -> the simplest rule is kept (protocol).
+        (b) same m-hat but smaller variance of the differences across landscapes -> alternative preferable for power.
+        (c) different m-hat -> the conclusion depends on the rule: it must be declared and reported with both.
+
+E6. Ceiling. The best C(m) within B, with S fixed at 50%.
+ Outcomes: (a) best below 85% in all cells -> no ceiling.
+        (b) above 90% in some cell -> flattened curves: "flat" would partly be an artifact of fixing B.
+
+E7. The reference kick s. S at fixed h* with s=1,2,3,4,6,8.
+ Outcomes: (a) s=3 close to the best (within 10 points) for every K -> neutral reference.
+        (b) distance from the best that changes with K by more than 10 points -> h* incorporates how well s=3 suits that K.
+
+E8. What is left free: length of a climb, peaks visited within B, number of summit points, quantile of h*.
+ Descriptive only. If the peaks visited within B change by more than 1.5 times across K, then a fixed T in turns
+ corresponds to a different number of climbs between one exchange and the next, and T-hat across K must be read in units of climbs.
+
+
+ADDED AFTER THE SCOPE OF THE CHECK WAS WIDENED (consistency of the whole construction). Written before launching.
+
+E9. Two agents or a single mind with memory? Control "Solo(m)": ONE agent that remembers its best peak and
+    every T turns copies m variables back from that memory.
+ Outcomes: (a) Solo(m) within 3 points of C(m) for every m -> in evaluations the pair is equivalent to a searcher with
+            memory: the bandwidth optimum says nothing about communication between two individuals.
+        (b) C(m) above Solo(m) by more than 5 points -> the presence of a second agent adds something.
+        (c) C(m) below Solo(m) by more than 5 points -> the pair costs relative to a single agent.
+
+E10. Who stops and who searches. Variant: nobody stops, both kick at every peak.
+ Outcomes: (a) m-hat and T-hat equal (or sets within 5 points overlapping) -> the rule of roles does not decide the optimum.
+        (b) different m-hat or T-hat -> the optimum depends on the rule of roles.
+
+E11. Interaction bandwidth x frequency. Full m x T grid.
+ Outcomes: (a) m-hat equal for all T -> varying one thing at a time is enough.
+        (b) m-hat changes with T -> the bandwidth optimum is conditional on T=50, and the T optimum on m=3.
+
+E12. Interrupted telepathy? Share of exchanges that reach the agent behind in the middle of a climb.
+ Outcomes: (a) below 30% at T=50 -> the message usually arrives after a climb has ended.
+        (b) above 60% -> at T=50 the message truncates climbs: the cost of large T and m may be interruption,
+            not loss of diversity.
+
+E13. Staying distinct. Mean distance between the two and share of turns at the same point, for S, A, C(m), T.
+ Outcomes: (a) in T the share at the same point close to 1 -> fusion is observable.
+        (b) in T the share close to 0 -> fusion is prevented by the rules (mandatory kick): "becoming one" cannot
+            appear.
+        Also: whether the distance explains success across values of m or not (descriptive only).
+
+E14. Time. Evaluations per turn per condition and correlation between time and effort.
+ Outcomes: (a) the communicating conditions make about 1 evaluation per turn and S about 2 -> the time comparison with S
+            is largely fixed by the waiting rule.
+        (b) similar values -> time is a free comparison.
+
+
+ADDITION 2 (after seeing a first analysis of the map, not included here; hence post hoc controls, declared as such).
+E15. Is the cost of large T and m the interruption of the climb? Variant "deferred delivery": the message arrives when the agent
+     behind finishes the climb in progress, not halfway.
+ Outcomes: (a) the drop at large m disappears (within 3 points of A) -> the cost was interruption, not loss of distinctness.
+        (b) the drop remains -> the cost is not due to interruption.
+E16. Does the position of a peak contain useful information? S with kick s=11 (almost a restart from scratch) against s=3,
+     and mean best height within B for every condition.
+ Outcomes: (a) s=11 within 3 points of s=3 -> being close to a good peak does not help at this threshold: a message has
+            nothing to carry, and no information optimum can emerge.
+        (b) s=11 worse by more than 5 points -> proximity matters and the message has material to act on.

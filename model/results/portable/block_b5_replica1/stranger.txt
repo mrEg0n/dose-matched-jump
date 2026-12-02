@@ -1,0 +1,114 @@
+Stranger control. Block family, replica, 200 landscapes x 20 pairs per w, T = 50, s = 3, N = 20, B = 2800. Readings written before the launch: note/READINGS_stranger.md.
+Check against per_landscape.json: success of S, C(m), V(m) identical in 9000 of 9000 cases.
+Differences in points of success, paired within landscape, 95% bootstrap over landscapes (4000, seed 0).
+
+w = 0.0   S success 51.3%
+    m                   C - X                X - VX                 X - S                C - X+              X+ - VX+                X+ - S                 C - S
+    1       +0.7 [-1.4; +2.7]     +0.6 [-1.2; +2.5]     -1.5 [-3.4; +0.4]     -0.1 [-1.9; +1.7]     +0.5 [-0.9; +1.9]     -0.7 [-2.5; +1.1]     -0.8 [-2.8; +1.1]
+    3       +0.0 [-1.8; +2.0]     +1.8 [-0.3; +3.8]     -1.0 [-3.1; +1.0]     -1.5 [-3.5; +0.4]     +2.1 [+0.1; +4.0]     +0.5 [-1.6; +2.4]     -1.0 [-3.0; +0.9]
+    6       -1.5 [-3.4; +0.5]     +4.1 [+2.0; +6.3]     +1.1 [-1.0; +3.1]     -3.5 [-5.8; -1.4]     +4.8 [+2.7; +6.9]     +3.2 [+1.1; +5.3]     -0.4 [-2.5; +1.7]
+   11     -10.6 [-12.6; -8.4]   +11.1 [+8.8; +13.4]    +9.0 [+6.8; +11.0]   -11.2 [-13.2; -9.1]   +11.2 [+9.2; +13.1]    +9.6 [+7.4; +11.6]     -1.6 [-3.7; +0.5]
+    m  mean realized dose per effective message:   C    X    X+   V    VX   VX+   | share of exchanges with effect: C, X, X+ | source ahead of receiver (within B): C, X, X+
+    1                                            1.00 1.00 1.00 1.00 1.00 1.00   |  47.3%   47.6%   32.0% | 100.0%   67.0%   66.2%
+    3                                            1.64 1.64 1.64 1.64 1.64 1.64   |  76.7%   82.3%   54.3% | 100.0%   67.1%   66.6%
+    6                                            2.66 2.65 2.67 2.66 2.65 2.67   |  68.6%   89.9%   53.6% | 100.0%   64.3%   63.5%
+   11                                            4.40 4.10 4.44 4.40 4.10 4.44   |  32.9%   77.1%   29.0% | 100.0%   49.2%   48.6%
+  Post hoc baseline S3 = silence plus a free stranger whose best point counts for the pair: success 65.9%, S3 - S +14.5 [+13.4; +15.7]; stranger alone 30.1%
+  m = 1: X - S3 -16.0 [-17.9; -14.2], X+ - S3 -15.2 [-17.1; -13.4]   m = 3: X - S3 -15.6 [-17.4; -13.7], X+ - S3 -14.0 [-16.0; -12.2]   m = 6: X - S3 -13.4 [-15.3; -11.7], X+ - S3 -11.3 [-13.1; -9.6]   m = 11: X - S3 -5.5 [-7.4; -3.8], X+ - S3 -4.9 [-6.7; -3.2]
+  Post hoc: share of pairs whose best point at B is a point the stranger had sent (as its best point); success through such a point, in points:
+    1  X:   2.8% of pairs,   1.8 points   X+:   2.6% of pairs,   1.8 points
+    3  X:   5.4% of pairs,   3.5 points   X+:   5.3% of pairs,   3.8 points
+    6  X:  13.2% of pairs,   8.6 points   X+:  13.2% of pairs,   8.4 points
+   11  X:  28.8% of pairs,  17.8 points   X+:  28.8% of pairs,  18.4 points
+
+w = 0.5   S success 56.0%
+    m                   C - X                X - VX                 X - S                C - X+              X+ - VX+                X+ - S                 C - S
+    1       -1.7 [-3.6; +0.2]     +2.1 [+0.3; +4.0]     +2.0 [+0.1; +4.0]     -1.8 [-3.8; +0.2]     +1.7 [+0.2; +3.2]     +2.1 [+0.4; +3.8]     +0.3 [-1.6; +2.2]
+    3       -2.1 [-4.3; -0.0]     +5.8 [+3.8; +7.7]     +3.9 [+1.8; +5.9]     -3.2 [-5.2; -1.2]     +4.4 [+2.6; +6.1]     +4.9 [+3.1; +6.7]     +1.7 [-0.3; +3.8]
+    6       -6.7 [-8.6; -4.8]   +11.1 [+8.9; +13.2]    +8.1 [+6.2; +10.1]     -7.8 [-9.7; -6.0]   +10.9 [+8.9; +12.9]    +9.2 [+7.5; +11.0]     +1.4 [-0.5; +3.3]
+   11     -10.4 [-12.5; -8.3]  +13.3 [+11.4; +15.2]   +11.5 [+9.5; +13.4]   -11.6 [-13.5; -9.6]  +13.5 [+11.6; +15.5]  +12.6 [+10.8; +14.6]     +1.1 [-0.9; +3.1]
+    m  mean realized dose per effective message:   C    X    X+   V    VX   VX+   | share of exchanges with effect: C, X, X+ | source ahead of receiver (within B): C, X, X+
+    1                                            1.00 1.00 1.00 1.00 1.00 1.00   |  40.9%   42.7%   28.2% | 100.0%   66.8%   66.6%
+    3                                            1.60 1.60 1.61 1.60 1.60 1.61   |  61.7%   71.9%   44.9% | 100.0%   65.2%   65.1%
+    6                                            2.53 2.50 2.56 2.53 2.50 2.57   |  48.4%   73.8%   38.4% | 100.0%   59.2%   58.4%
+   11                                            4.18 3.78 4.29 4.18 3.80 4.30   |  24.9%   63.8%   21.4% | 100.0%   43.7%   42.7%
+  Post hoc baseline S3 = silence plus a free stranger whose best point counts for the pair: success 71.2%, S3 - S +15.1 [+14.0; +16.2]; stranger alone 33.8%
+  m = 1: X - S3 -13.1 [-15.2; -11.0], X+ - S3 -13.0 [-15.0; -11.1]   m = 3: X - S3 -11.3 [-13.3; -9.2], X+ - S3 -10.2 [-12.0; -8.4]   m = 6: X - S3 -7.0 [-8.8; -5.1], X+ - S3 -5.9 [-7.4; -4.2]   m = 11: X - S3 -3.7 [-5.3; -2.0], X+ - S3 -2.5 [-4.3; -0.8]
+  Post hoc: share of pairs whose best point at B is a point the stranger had sent (as its best point); success through such a point, in points:
+    1  X:  12.2% of pairs,   8.9 points   X+:  12.3% of pairs,   9.0 points
+    3  X:  16.7% of pairs,  12.1 points   X+:  17.1% of pairs,  12.3 points
+    6  X:  24.0% of pairs,  16.7 points   X+:  23.6% of pairs,  17.4 points
+   11  X:  33.3% of pairs,  22.6 points   X+:  32.4% of pairs,  21.9 points
+
+w = 0.7   S success 63.0%
+    m                   C - X                X - VX                 X - S                C - X+              X+ - VX+                X+ - S                 C - S
+    1       -0.6 [-2.5; +1.3]     +2.3 [+0.6; +4.0]     +1.2 [-0.6; +2.9]     -1.9 [-3.9; -0.1]     +2.7 [+1.1; +4.2]     +2.5 [+0.9; +4.2]     +0.6 [-1.2; +2.4]
+    3       -2.0 [-4.0; -0.2]     +6.9 [+4.9; +8.8]     +4.0 [+2.3; +5.9]     -3.0 [-5.0; -1.1]     +5.5 [+3.8; +7.2]     +5.0 [+3.2; +6.8]     +2.0 [-0.0; +4.1]
+    6       -5.0 [-6.7; -3.1]   +11.3 [+9.2; +13.2]    +9.2 [+7.3; +11.1]     -4.4 [-6.2; -2.6]    +9.0 [+7.2; +10.7]    +8.8 [+6.9; +10.5]     +4.3 [+2.2; +6.3]
+   11      -8.1 [-10.3; -6.0]  +15.3 [+13.3; +17.4]   +11.7 [+9.5; +13.9]    -9.0 [-11.0; -7.1]  +14.8 [+12.9; +16.8]  +12.6 [+10.7; +14.4]     +3.5 [+1.6; +5.5]
+    m  mean realized dose per effective message:   C    X    X+   V    VX   VX+   | share of exchanges with effect: C, X, X+ | source ahead of receiver (within B): C, X, X+
+    1                                            1.00 1.00 1.00 1.00 1.00 1.00   |  34.7%   36.3%   24.1% | 100.0%   66.4%   66.2%
+    3                                            1.55 1.55 1.56 1.55 1.56 1.56   |  50.8%   60.2%   36.5% | 100.0%   62.5%   62.4%
+    6                                            2.40 2.36 2.45 2.41 2.37 2.46   |  38.4%   61.6%   30.1% | 100.0%   54.3%   54.1%
+   11                                            3.96 3.53 4.11 3.96 3.56 4.12   |  20.8%   55.4%   17.3% | 100.0%   38.8%   38.1%
+  Post hoc baseline S3 = silence plus a free stranger whose best point counts for the pair: success 76.4%, S3 - S +13.4 [+12.2; +14.6]; stranger alone 39.7%
+  m = 1: X - S3 -12.3 [-14.0; -10.6], X+ - S3 -10.9 [-12.5; -9.4]   m = 3: X - S3 -9.4 [-11.1; -7.6], X+ - S3 -8.4 [-10.1; -6.7]   m = 6: X - S3 -4.2 [-5.9; -2.6], X+ - S3 -4.7 [-6.2; -3.1]   m = 11: X - S3 -1.8 [-3.4; -0.0], X+ - S3 -0.8 [-2.3; +0.6]
+  Post hoc: share of pairs whose best point at B is a point the stranger had sent (as its best point); success through such a point, in points:
+    1  X:  21.1% of pairs,  16.3 points   X+:  21.6% of pairs,  16.9 points
+    3  X:  24.3% of pairs,  18.7 points   X+:  23.7% of pairs,  18.3 points
+    6  X:  29.6% of pairs,  22.7 points   X+:  29.9% of pairs,  23.0 points
+   11  X:  34.8% of pairs,  26.6 points   X+:  35.2% of pairs,  27.3 points
+
+w = 0.9   S success 58.6%
+    m                   C - X                X - VX                 X - S                C - X+              X+ - VX+                X+ - S                 C - S
+    1       -0.9 [-2.6; +0.8]     +3.8 [+2.0; +5.6]     +3.6 [+1.7; +5.6]     +0.9 [-0.9; +2.8]     +1.6 [-0.1; +3.2]     +1.8 [-0.0; +3.6]     +2.7 [+0.9; +4.6]
+    3       -1.1 [-2.9; +0.8]    +9.0 [+7.1; +10.9]    +8.8 [+7.0; +10.6]     -0.7 [-2.5; +1.1]    +8.7 [+7.1; +10.4]    +8.5 [+6.8; +10.2]     +7.8 [+5.8; +9.7]
+    6       -4.5 [-6.4; -2.7]  +12.9 [+11.1; +14.8]  +15.0 [+13.1; +16.9]     -3.1 [-5.2; -1.2]  +12.5 [+10.8; +14.2]  +13.6 [+11.8; +15.4]   +10.5 [+8.5; +12.4]
+   11       -6.4 [-8.2; -4.5]  +16.7 [+14.8; +18.6]  +17.5 [+15.6; +19.4]     -5.4 [-7.2; -3.6]  +15.8 [+13.9; +17.6]  +16.5 [+14.7; +18.4]   +11.1 [+9.2; +13.0]
+    m  mean realized dose per effective message:   C    X    X+   V    VX   VX+   | share of exchanges with effect: C, X, X+ | source ahead of receiver (within B): C, X, X+
+    1                                            1.00 1.00 1.00 1.00 1.00 1.00   |  34.7%   35.6%   23.5% | 100.0%   64.0%   64.5%
+    3                                            1.52 1.52 1.53 1.52 1.52 1.53   |  52.5%   60.4%   35.3% | 100.0%   60.2%   59.7%
+    6                                            2.31 2.25 2.36 2.31 2.26 2.36   |  42.0%   64.1%   29.4% | 100.0%   49.9%   49.9%
+   11                                            3.76 3.32 3.92 3.77 3.34 3.93   |  21.8%   57.9%   16.8% | 100.0%   34.9%   34.4%
+  Post hoc baseline S3 = silence plus a free stranger whose best point counts for the pair: success 73.4%, S3 - S +14.8 [+13.8; +15.9]; stranger alone 36.2%
+  m = 1: X - S3 -11.2 [-13.0; -9.3], X+ - S3 -13.0 [-14.8; -11.2]   m = 3: X - S3 -6.0 [-7.6; -4.4], X+ - S3 -6.3 [-8.0; -4.7]   m = 6: X - S3 +0.2 [-1.5; +1.8], X+ - S3 -1.2 [-2.8; +0.4]   m = 11: X - S3 +2.7 [+1.0; +4.3], X+ - S3 +1.7 [+0.1; +3.3]
+  Post hoc: share of pairs whose best point at B is a point the stranger had sent (as its best point); success through such a point, in points:
+    1  X:  16.1% of pairs,  11.1 points   X+:  15.9% of pairs,  10.7 points
+    3  X:  17.9% of pairs,  13.0 points   X+:  18.1% of pairs,  13.3 points
+    6  X:  22.5% of pairs,  17.1 points   X+:  22.5% of pairs,  17.6 points
+   11  X:  26.4% of pairs,  20.0 points   X+:  26.7% of pairs,  20.4 points
+
+w = 1.0   S success 56.8%
+    m                   C - X                X - VX                 X - S                C - X+              X+ - VX+                X+ - S                 C - S
+    1       +0.9 [-1.0; +2.8]     +4.2 [+2.5; +6.0]     +3.0 [+1.3; +4.7]     +1.4 [-0.5; +3.3]     +3.2 [+1.8; +4.8]     +2.6 [+1.1; +4.2]     +3.9 [+2.3; +5.6]
+    3       -1.0 [-3.1; +1.0]     +7.8 [+5.9; +9.8]    +9.2 [+7.2; +11.1]     -0.4 [-2.3; +1.5]     +6.8 [+4.9; +8.6]    +8.5 [+6.8; +10.3]    +8.2 [+6.2; +10.0]
+    6       -1.9 [-3.7; -0.1]  +14.0 [+12.0; +16.0]  +17.1 [+15.1; +19.0]     -0.4 [-2.2; +1.4]  +14.0 [+12.2; +15.8]  +15.6 [+13.7; +17.3]  +15.1 [+13.4; +16.9]
+   11       -7.9 [-9.6; -6.3]  +17.2 [+15.3; +19.1]  +21.6 [+19.7; +23.4]     -5.4 [-7.2; -3.6]  +15.8 [+14.0; +17.4]  +19.1 [+17.3; +20.6]  +13.6 [+11.8; +15.4]
+    m  mean realized dose per effective message:   C    X    X+   V    VX   VX+   | share of exchanges with effect: C, X, X+ | source ahead of receiver (within B): C, X, X+
+    1                                            1.00 1.00 1.00 1.00 1.00 1.00   |  35.9%   36.7%   24.1% | 100.0%   65.1%   65.5%
+    3                                            1.52 1.51 1.53 1.52 1.52 1.53   |  56.0%   62.2%   36.2% | 100.0%   59.3%   59.3%
+    6                                            2.30 2.24 2.35 2.30 2.25 2.36   |  45.7%   66.6%   30.2% | 100.0%   49.5%   49.2%
+   11                                            3.69 3.26 3.85 3.70 3.27 3.86   |  22.8%   60.4%   17.0% | 100.0%   33.3%   33.1%
+  Post hoc baseline S3 = silence plus a free stranger whose best point counts for the pair: success 71.3%, S3 - S +14.5 [+13.4; +15.7]; stranger alone 35.4%
+  m = 1: X - S3 -11.5 [-13.4; -9.7], X+ - S3 -12.0 [-13.6; -10.3]   m = 3: X - S3 -5.4 [-7.3; -3.4], X+ - S3 -6.0 [-7.8; -4.2]   m = 6: X - S3 +2.5 [+0.7; +4.3], X+ - S3 +1.0 [-0.7; +2.7]   m = 11: X - S3 +7.0 [+5.4; +8.6], X+ - S3 +4.5 [+3.0; +5.9]
+  Post hoc: share of pairs whose best point at B is a point the stranger had sent (as its best point); success through such a point, in points:
+    1  X:  13.4% of pairs,   9.2 points   X+:  13.1% of pairs,   9.1 points
+    3  X:  14.8% of pairs,  10.8 points   X+:  14.4% of pairs,  10.8 points
+    6  X:  18.2% of pairs,  14.2 points   X+:  18.5% of pairs,  14.8 points
+   11  X:  22.0% of pairs,  16.9 points   X+:  23.4% of pairs,  18.5 points
+  Blocks per message that changed something (within B), mean over landscapes [95% bootstrap]:
+    solved in the source and not in the receiver | of these, complete right after | receiver's solved blocks broken
+    C(1):     1.89 [1.85; 1.92]   0.02 [0.02; 0.02]   0.07 [0.06; 0.07]   (200 landscapes)
+    X(1):     1.60 [1.56; 1.63]   0.02 [0.02; 0.02]   0.09 [0.09; 0.10]   (200 landscapes)
+    X+(1):    1.82 [1.78; 1.86]   0.02 [0.02; 0.02]   0.07 [0.07; 0.08]   (200 landscapes)
+    C(3):     1.79 [1.76; 1.82]   0.05 [0.05; 0.05]   0.09 [0.08; 0.09]   (200 landscapes)
+    X(3):     1.49 [1.46; 1.52]   0.04 [0.04; 0.05]   0.12 [0.12; 0.13]   (200 landscapes)
+    X+(3):    1.72 [1.69; 1.76]   0.05 [0.04; 0.05]   0.09 [0.09; 0.10]   (200 landscapes)
+    C(6):     1.68 [1.65; 1.71]   0.13 [0.12; 0.13]   0.10 [0.10; 0.11]   (200 landscapes)
+    X(6):     1.33 [1.30; 1.35]   0.11 [0.10; 0.11]   0.15 [0.15; 0.16]   (200 landscapes)
+    X+(6):    1.59 [1.56; 1.63]   0.12 [0.11; 0.12]   0.11 [0.11; 0.12]   (200 landscapes)
+    C(11):    1.48 [1.46; 1.51]   0.36 [0.35; 0.37]   0.13 [0.12; 0.13]   (200 landscapes)
+    X(11):    1.12 [1.09; 1.14]   0.29 [0.28; 0.30]   0.18 [0.17; 0.18]   (200 landscapes)
+    X+(11):   1.44 [1.41; 1.47]   0.34 [0.33; 0.35]   0.14 [0.13; 0.15]   (200 landscapes)
+
+(23 s)

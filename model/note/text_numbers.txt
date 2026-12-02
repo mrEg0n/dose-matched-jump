@@ -1,0 +1,28 @@
+Block family, w = 1, replica (200 landscapes x 20 pairs); success differences in points
+C(6)|50 - TP|50                                     +7.6 [+5.8; +9.5]
+
+Exchange shares at w = 1, T = 50 (mean over landscapes, % of scheduled exchanges)
+  C(6)|50    no effect (best points coincide)  49.6%   with effect  45.7%
+  V(6)|50    no effect (best points coincide)   8.6%   with effect  43.7%
+  TP|50      no effect (best points coincide)  92.0%   with effect   8.0%
+  V(N)|50    no effect (best points coincide)   8.0%   with effect   7.8%
+  doses of C(6)|50 dropped by V(6)|50 (its best points coincide): 4.3%
+
+Grid of m and T at w = 1: success - S (points)
+  T =  10: C(1) +10.8  C(3) +12.8  C(6) +11.3  C(11)  +9.7  TP  +7.3
+  T =  50: C(1)  +3.9  C(3)  +8.2  C(6) +15.1  C(11) +13.6  TP  +7.5
+  T = 200: C(1)  +1.3  C(3)  +3.3  C(6)  +6.6  C(11) +10.2  TP  +6.6
+Paired comparisons along m and T, w = 1 (points)
+  C(3)|10 - C(6)|10                                 +1.5 [-0.5; +3.4]
+  C(6)|50 - C(11)|50                                +1.5 [-0.3; +3.3]
+  C(11)|200 - C(6)|200                              +3.6 [+1.8; +5.3]
+  C(6)|50 - C(6)|10                                 +3.9 [+1.7; +5.8]
+  C(6)|50 - C(6)|200                                +8.5 [+6.6; +10.4]
+  C(11)|50 - C(11)|10                               +3.9 [+2.0; +5.9]
+  C(11)|50 - C(11)|200                              +3.4 [+1.5; +5.3]
+
+Blocks at B, w = 1, T = 50, 100 landscapes: held only by the agent with fewer solved blocks (union minus better)
+  S                                                 0.35 [0.32; 0.38]
+  C(6)                                              0.12 [0.10; 0.14]
+  TP                                                0.00 [0.00; 0.00]
+  C(6) - S                                          -0.23 [-0.27; -0.20]

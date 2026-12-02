@@ -1,0 +1,36 @@
+grid at s = 3: N [14, 18, 22, 26], K [4, 6, 8, 10, 12], m of C(m) [1, 2, 3, 4, 6, 8, 12, 16] (plus TP, m = N), T [1, 6, 8, 10, 11, 12, 13, 15, 16, 20, 25, 27, 29, 30, 31, 33, 40, 50, 53, 58, 59, 62, 66, 80, 100, 106, 116, 118, 124, 132, 160, 200, 212, 236, 264, 400, 424, 472, 528]
+
+content vs silence, s = 3: 757 contrasts (C(m), TP, R(b) minus S; success at B)
+  max: +2.87 [+1.35; +4.42]  N=22 K=4 block=B1 T=200 C(12)
+  top 5 (4 decimals):
+    +2.8750 [+1.3500; +4.4250]  N=22 K=4 block=B1 T=200 C(12)
+    +2.8750 [+1.1500; +4.6500]  N=22 K=4 block=B1 T=50 C(6)
+    +2.8250 [+1.1744; +4.5500]  N=22 K=4 block=B1 T=50 C(8)
+    +2.8250 [+1.1000; +4.5500]  N=22 K=4 block=B1 T=100 C(12)
+    +2.7250 [+1.0500; +4.4250]  N=22 K=4 block=B1 T=100 C(6)
+  point estimate > +3: 0;  upper bound > +3: 62;  lower bound > +3: 0;  lower bound > 0: 37
+  C(  n= 636  max +2.87 [+1.35; +4.42]  N=22 K=4 block=B1 T=200 C(12)
+  TP  n=  81  max +2.55 [+0.87; +4.20]  N=22 K=4 block=B1 T=100 TP
+  R(  n=  40  max +2.62 [+0.92; +4.40]  N=22 K=4 block=B2 T=50 R(12)
+
+controls vs silence, s = 3 (V, VR, M; not content): 1474; max: +2.30 [+0.53; +4.02]  N=26 K=8 block=B5 T=528 M(4); upper bound > +3: 34
+
+content vs matched jump, s = 3: 757 contrasts (C-V, TP-V(N), R-VR; success at B)
+  max |diff| (4 decimals): -4.7500 [-6.7756; -2.7250]  N=14 K=8 block=B5 T=1 C(4)-V(4)
+  max +: +3.25 [+1.17; +5.32]  N=22 K=8 block=B5 T=53 C(6)-V(6)
+  min:   -4.75 [-6.78; -2.73]  N=14 K=8 block=B5 T=1 C(4)-V(4)
+  |point| > 5: 0;  interval reaching beyond +-5 (hi > 5 or lo < -5): 14;  whole interval beyond +-5: 0
+    -4.75 [-6.78; -2.73]  N=14 K=8 block=B5 T=1 C(4)-V(4)
+    -4.12 [-6.13; -2.18]  N=14 K=6 block=B5 T=1 C(2)-V(2)
+    -3.80 [-6.10; -1.48]  N=14 K=8 block=B5 T=1 C(12)-V(12)
+    -3.67 [-5.88; -1.50]  N=22 K=8 block=B1 T=1 C(6)-V(6)
+    -3.67 [-5.88; -1.50]  N=22 K=8 block=B5 T=1 C(6)-V(6)
+    -3.65 [-5.80; -1.50]  N=14 K=8 block=B5 T=1 TP-V(N)
+    -3.65 [-5.60; -1.73]  N=14 K=8 block=B5 T=29 C(6)-V(6)
+    -3.78 [-5.60; -1.95]  N=14 K=8 block=B5 T=29 TP-V(N)
+    -3.35 [-5.33; -1.38]  N=14 K=6 block=B5 T=16 C(12)-V(12)
+    +3.22 [+1.15; +5.32]  N=22 K=6 block=B1 T=50 C(2)-V(2)
+    +3.25 [+1.17; +5.32]  N=22 K=8 block=B5 T=53 C(6)-V(6)
+    +3.10 [+1.03; +5.20]  N=26 K=8 block=B5 T=13 C(4)-V(4)
+    +3.00 [+0.90; +5.12]  N=22 K=8 block=B5 T=27 C(2)-V(2)
+    +3.05 [+1.12; +5.05]  N=22 K=4 block=B1 T=25 C(3)-V(3)

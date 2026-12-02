@@ -1,0 +1,18 @@
+N=18 K=8 B=2000, 30 landscapes x 40 pairs, same landscapes:
+  best height within B, mean: ours 0.9608, prototype 0.9611; difference -0.0003 [-0.0020; +0.0013]
+  P(best >= 0.9624): ours 0.500, prototype 0.504; difference -0.004 [-0.037; +0.030]
+  mean effort restricted to 2B to reach 0.90: ours 501, prototype 514; difference -13 [-45; +16]
+  mean effort restricted to 2B to reach 0.94: ours 1472, prototype 1406; difference +66 [-21; +157]
+  mean effort restricted to 2B to reach 0.96: ours 2080, prototype 2056; difference +23 [-77; +127]
+N=22 K=10 B=4000, 30 landscapes x 40 pairs, same landscapes:
+  best height within B, mean: ours 0.9479, prototype 0.9493; difference -0.0013 [-0.0033; +0.0006]
+  P(best >= 0.9484): ours 0.492, prototype 0.507; difference -0.015 [-0.048; +0.019]
+  mean effort restricted to 2B to reach 0.90: ours 1126, prototype 1098; difference +28 [-108; +178]
+  mean effort restricted to 2B to reach 0.93: ours 2783, prototype 2658; difference +125 [-27; +274]
+  mean effort restricted to 2B to reach 0.95: ours 4623, prototype 4494; difference +129 [-65; +333]
+N=18 K=8 B=2000, median of the best height within B (40 landscapes x 20 pairs, 4 sets):
+  ours       0.9695 0.9717 0.9637 0.9636
+  reviewer   0.9697 0.9602 0.9689 0.9663
+N=22 K=10 B=4000, median of the best height within B (40 landscapes x 20 pairs, 10 sets):
+  ours       0.9486 0.9438 0.9491 0.9465 0.9417 0.9477 0.9434 0.9466 0.9407 0.9465
+  reviewer   0.9455 0.9442 0.9426 0.9422 0.9477 0.9444 0.9421 0.9459 0.9453 0.9442

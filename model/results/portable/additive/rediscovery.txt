@@ -1,0 +1,5 @@
+w=0: variables equal to the additive optimum  any peak 0.50 high peaks 0.49 summit 0.45  (chance 0.50)
+w=0.2: variables equal to the additive optimum  any peak 0.53 high peaks 0.59 summit 0.56  (chance 0.50)
+w=0.4: variables equal to the additive optimum  any peak 0.58 high peaks 0.69 summit 0.71  (chance 0.50)
+w=0.5: variables equal to the additive optimum  any peak 0.62 high peaks 0.75 summit 0.76  (chance 0.50)
+w=0.6: variables equal to the additive optimum  any peak 0.69 high peaks 0.81 summit 0.80  (chance 0.50)

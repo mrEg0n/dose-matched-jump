@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "Code for: A dose-matched jump separates content from perturbation in partial copying"
+abstract: >-
+  Simulator (C with a Python driver) and analysis scripts that regenerate every number and figure of the note
+  "A dose-matched jump separates content from perturbation in partial copying".
+authors:
+  - family-names: Pedroni
+    given-names: Andrea
+version: "1.0"
+date-released: "2026-12-02"
+license: MIT
+repository-code: "https://github.com/mrEg0n/dose-matched-jump"
+keywords:
+  - collective search
+  - partial copying
+  - NK landscape
+  - social learning
+  - agent-based model

@@ -1,0 +1,229 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A dose-matched jump separates content from perturbation in partial copying},
+  pdfauthor={Andrea Pedroni}}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage[round]{natbib}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.1em,topsep=0.2em}
+
+\title{\bfseries A dose-matched jump separates content from perturbation in partial copying}
+\author{Andrea Pedroni}
+\date{\small 2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Communication between two individuals is always lossy, and the loss is usually counted as a cost. Nonetheless, models of collective search suggest that this loss can make cooperation more effective. In those models, sharing part of a solution often beats sharing all of it, and the usual explanation is transient diversity. A message that carries only part of a solution, however, not only brings information from the sender but also moves the receiver away from where it stood. How much of the advantage of partial sharing comes from the content of the message and how much from the move remains unclear. In this methods note, we separate the two in a minimal model of two hill-climbing agents, pairing every partial copy with a random jump of the same size. On a plain NK landscape with high epistasis, where a piece of a solution rarely keeps its value elsewhere, the sender's content adds nothing to the jump. On a landscape of separable blocks, by contrast, it beats both the jump and full copying. The advantage of partial copying returns, even on plain NK, once the agents can no longer escape a peak on their own, and there a random jump of the same size yields the same advantage. This dose-matched jump is thus a cheap control for models of this kind. More broadly, our results suggest that a lossy exchange may help not only through what it carries, but also by shaking the receiver off familiar ground when it cannot escape a peak on its own.
+\end{abstract}
+
+\section{The question}
+
+Whether we consider two individuals or any two agents that do not share a common substrate, the internal state of each is private and unshareable as such. The only channel available is a common syntax, into which the sender compresses the information and from which the receiver rebuilds its own version of that state. Hence, what arrives is never exactly what was sent, and communication is always, to some extent, lossy. This loss is often regarded as a cost of communication, yet it can also make cooperation more effective, and it may in turn be what keeps the two individuals distinct. If the channel lost nothing, as in a form of telepathy, and the receiver simply adopted what arrived, the state of one agent would overwrite that of the other. The two agents would then become identical at the very first exchange of information. In other words, lossy communication can change the state of the receiver without simply making it a copy of the sender.
+
+This note asks whether, when this change is beneficial, it helps because of the information content of the message or simply because the message moves the receiver away from its initial state. We investigate this question with a minimal model, a two-agent reduction of those widely used to study collective search. Two agents explore the same landscape on their own, and from time to time one of them receives part of the best solution the other has found. Here, telepathy corresponds to a full copy of the partner's solution, and lossy communication to a partial one.
+
+In the literature, where these models usually involve many agents, partial or slow sharing has repeatedly been found to beat complete or fast sharing: in a model of organizational learning \citep{march1991}, in networks that spread solutions slowly \citep{lazer2007}, in imperfect imitation \citep{posen2013}, in partial copying on NK landscapes \citep{campbell2022} and under ``communication noise'' \citep{boroomand2023}. These results are commonly attributed to transient diversity \citep{smaldino2024}: agents that stay different for longer keep exploring different solutions, whereas agents that fully copy each other become identical, converging on the same solution and so cutting the exploration short.
+
+A partial copy, however, does two things at once. On the one hand, it carries information from the sender, and on the other, it moves the receiver away from where it stood. On a rugged landscape, a move of the right size can help even when it carries nothing, simply by letting a searcher escape a local peak \citep{martin1991,jones1995}. Yet the transient-diversity explanation does not distinguish the contribution of the message's content from the contribution of the move that lets the receiver escape its peak.
+
+Here, we separate the two effects with a dose-matched control. Each run in which the receiver gets part of the partner's solution is paired with a run on the same landscape and with the same seed. In this paired run the receiver gets no content and is instead moved at random by exactly as many variables as the message changed. We make this comparison on landscapes that range continuously from plain NK with high epistasis to a landscape of separable blocks. On plain NK, the value of each variable depends on many others, so a piece copied from the sender rarely keeps its value in the receiver's solution, whereas on the block landscape a solved block keeps its value in any solution.
+
+\section{Model}
+
+\paragraph{Landscape.} The agents search a fitness landscape that mixes two components with a single weight $w$: an NK landscape $E$ \citep{kauffman1987,kauffman1993}, in which the value of each variable depends on ten others, and a block landscape $A$, in which it depends only on the variables of its own block, adapting the idea of building blocks from royal-road functions \citep{mitchell1992}. A solution is a string of $N = 20$ binary variables, and we compute in advance the fitness of all $2^{N}$ strings as $F = wA + (1-w)E$. In $E$ ($K = 10$), the contribution of each variable is drawn uniformly from $[0,1)$ for every configuration of the variable and of ten others chosen at random. $A$ is made of four blocks of five consecutive variables. Inside a block, the contribution of each variable is drawn in the same way for every configuration of its block, and nothing outside the block matters. We standardize $A$ and $E$ over all strings (mean 0, s.d.\ 1) before mixing, rescale $F$ to $[0,1]$, and use the same $A$ and $E$ at every $w$ for a given landscape. At $w = 0$ the landscape is plain NK, so what is good in one context is a coin flip in another. At $w = 1$, by contrast, the landscape is the block landscape, and a solved block, one in its best configuration, stays good out of its context, whatever the rest of the string is. The random draws can, however, leave local peaks inside a block, so a block often cannot be solved one variable at a time. The weight $w$ is thus the weight of the portable part, the part that keeps its value in any string. Mixing the two in this block family lets us ask under which conditions the content of a message matters at all.
+
+\paragraph{Agents.} Each agent climbs by trying single-variable flips in a random order and moving to the first one that improves its fitness. When no single flip improves its fitness any further, the agent has reached a local peak. At this point, it applies a kick, a small random perturbation that can let it escape the peak, as in iterated local search \citep{martin1991}. The agent flips $s = 3$ distinct random variables and climbs again from wherever it lands, even if lower, rather than returning to the peak it left. The kick is kept small (three out of twenty variables), so that a single flip cannot undo it by bringing the agent back to the peak it left. At the same time, the other seventeen variables stay as they were, so the agent keeps most of what it has found. The conclusions below hold with kicks of two to four variables, and broadly also of one and five (see Code and data). Each agent remembers its best point, the highest point it has occupied, which is usually a peak. Each agent makes one evaluation per turn, and the search budget is counted in evaluations. Every evaluation uses one unit of it, including that of the point reached after a kick or a message.
+
+\paragraph{Exchange.} Every $T$ turns ($T = 50$ unless stated otherwise), before the evaluations of that turn, the two partners compare the best points they have reached so far. The agent whose best point is lower is the one behind. If the two best points are different but have the same fitness, the one behind is chosen at random, and if they correspond to the same point, nothing happens. The one ahead, the sender, never changes, while the one behind, the receiver, is treated according to the condition and then continues its search from wherever it lands:
+\begin{itemize}
+\item \textbf{S}, silence: no exchange.
+\item \textbf{\boldmath$C(m)$}, partial content: the receiver takes the values of the partner's best point on $m$ variables chosen at random, keeps its own values elsewhere, and continues from there. Since the receiver may already hold the partner's value on some of these $m$ variables, the number that actually change, which we call the realized dose, is usually smaller than $m$.
+\item \textbf{\boldmath$V(m)$}, matched jump: a separate run on the same landscape, with the same seed as $C(m)$, in which no content from the partner is used. In other words, the receiver is moved as far as the message would have moved it, but in a random direction. At its $k$-th scheduled exchange the receiver flips, at random, as many variables as the realized dose of the $k$-th exchange of $C(m)$, or none if that exchange had no effect. $V(m)$ thus keeps the timing of the exchanges and the rule that only the agent behind moves, and removes only where the move points. The two runs diverge after the first exchange, so the dose is matched exchange by exchange but the state is not. As in any exchange, nothing happens if the best points of the $V(m)$ pair coincide. At $w = 1$ and $m = 6$, this drops about 4\% of the doses.
+\item \textbf{TP}, telepathy or full copying: $C(m)$ with $m = N$, so that the receiver adopts the best point of the partner.
+\item \textbf{\boldmath$X(m)$}, stranger: as $C(m)$, but the $m$ variables come from the best point of a third agent, the stranger, which searches the same landscape on its own and never receives anything.
+\end{itemize}
+
+Our matched jump extends the ``headless chicken'' test of \citet{jones1995}, who compared crossover in genetic algorithms with crossover against a random individual and found that crossover won clearly only on problems with well-defined building blocks. \citet{campbell2022} set imitation against copying part of a better solution and filling the rest with random bits. In our control, by contrast, the random move is matched to the realized dose of each message, exchange by exchange, between the two communicating agents.
+
+\paragraph{Measures.} Each pair of agents has a budget of $B = 2800$ evaluations, that is 1400 turns and 28 exchanges at $T = 50$. For each landscape we set a threshold $h^*$, the median best fitness that silent pairs reach within that budget in 100 calibration runs with separate seeds. By construction, silence therefore reaches $h^*$ in about half of the pairs or a little more (51--63\% across $w$). A pair succeeds when the better of its two agents reaches $h^*$ within the budget, and we measure success as the fraction of pairs that succeed. Block counts are read at the same moment, the read-out. Differences in success are given in percentage points (shortened to points in the text). Each run lasts $2B = 5600$ evaluations, so that the time to reach the threshold can be followed beyond the read-out. As a complement, we also measure time, defined as the mean number of turns to reach $h^*$ over the whole run. Pairs that never arrive are counted at the full length of the run, so the measure rewards both reaching the threshold and reaching it early. We ran 200 landscapes for each of five values of $w$ (0, 0.5, 0.7, 0.9 and 1), fixed from a scan of landscape structure and of silence before any run with communication, with 20 pairs each. Differences between conditions are paired within landscape, with 95\% percentile bootstrap intervals over landscapes (4000 resamples), given in square brackets throughout. Table~\ref{tab:par} lists the settings. The analyses are exploratory, since nothing was pre-registered and the block family was chosen after plain NK came out flat.
+
+\begin{table}[h]
+\centering\small
+\caption{Settings of the main runs.}
+\label{tab:par}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Variables, epistasis of $E$ & $N=20$, $K=10$ (random neighbors) \\
+Portable part $A$ & 4 blocks of 5 consecutive variables \\
+Weight of $A$ & $w \in \{0,\ 0.5,\ 0.7,\ 0.9,\ 1\}$ \\
+Own kick & $s=3$ random variables flipped at every peak ($s=0$ in Fig.~\ref{fig:nokick}) \\
+Exchange interval & $T=50$ turns \\
+Variables sent & $m \in \{1, 3, 6, 11\}$; TP: $m=N$ \\
+Read-out & $B=2800$ evaluations for the pair (1400 turns); runs last $2B$ \\
+Threshold $h^*$ & median of silent pairs, 100 calibration runs, $s=3$ \\
+Replication & 200 landscapes $\times$ 20 pairs per $w$ (60 independent landscapes for $s = 0$); \\
+ & bootstrap over landscapes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+\label{sec:results}
+
+\begin{figure}[!t]
+\centering
+\includegraphics{fig1.pdf}
+\caption{\textbf{Content matters only where structure is portable.} Own kick $s=3$, $T=50$. \textbf{a}~Success minus silence against the weight $w$, from plain NK ($w = 0$) to the block landscape ($w = 1$), for six-variable content $C(6)$, the matched jump $V(6)$ and telepathy (full copying), 200 landscapes $\times$ 20 pairs. Bands: 95\% bootstrap intervals over landscapes. At $w = 0$ all three stay at the level of silence. Content rises above it from $w = 0.7$ and telepathy from $w = 0.9$, while the matched jump stays near silence throughout. \textbf{b}~Content minus matched jump, $C(m) - V(m)$, against the message size $m$, on plain NK and on the block landscape, with paired intervals. \textbf{c}~Solved blocks (of 4) at the read-out, after the full budget $B$, $w=1$, first 100 of the 200 landscapes: blocks solved by at least one agent of the pair (circles) and by the agent of the pair with more solved blocks (diamonds), with 95\% bootstrap intervals of the means. These intervals overlap, but the comparisons in the text are paired differences within landscape, which are narrower. Under telepathy the two values coincide by construction, because the read-out follows an exchange in which the receiver copies the sender's best point.}
+\label{fig:main}
+\end{figure}
+
+\paragraph{On NK with high epistasis, content is worth a random jump.} We begin with the plain NK landscape ($w = 0$), where a good piece of a solution rarely keeps its value outside the context in which it was found. Here, no form of communication helps. Neither partial content, nor telepathy, nor the matched jump improves on silence ($C(6)$: $-0.4$ points [$-2.5$; $1.7$]; telepathy: $-0.7$; matched jump: $-1.8$; Fig.~\ref{fig:main}a), and content cannot be told apart from the jump at any message size ($C(m) - V(m)$ between $-0.2$ and $+1.4$, every interval covering zero; Fig.~\ref{fig:main}b). The same holds across ten further plain-NK settings ($N = 14$--$26$, $K = 4$--$12$, messages of 1 to 16 variables, exchange intervals of 1 to 528 turns; scripts and tables in the repository), where no communicating condition beats silence by more than three points, and content stays within five points of the matched jump (point estimates; the largest differences are $+2.9$ [1.4; 4.4] against silence and $-4.8$ [$-6.8$; $-2.7$] against the jump). The reason lies in the landscape itself, whose best peaks share only 51\% of their variables with the global optimum (on 10 landscapes), about as much as a random string. A piece carried to another position is therefore, in effect, a random change. With high epistasis this null is expected. Still, what the control adds is to show that the right reference for a message is the matched jump, not silence alone.
+
+\paragraph{With portable structure, content wins.} To ask whether content can matter at all, we move the weight $w$ toward the other extreme, the block landscape, where a block that is solved in the sender stays solved in the receiver as well. The block landscape thus works as a positive control, built so that content can matter. This does not guarantee that content helps, since a partial message can also break blocks that the receiver had already solved. As $w$ grows, partial content pulls away from silence, by $-0.4$, $+1.4$, $+4.3$, $+10.5$ and $+15.1$ points at $w = 0$, $0.5$, $0.7$, $0.9$ and $1$, while the matched jump stays between $-2.3$ and $+1.8$ points throughout (Fig.~\ref{fig:main}a). Even at $w = 0.7$ content is just four points above silence, so the effect appears only close to perfect separability. At $w = 1$ content beats the jump at every message size, from $+3.5$ points [1.8; 5.3] at $m = 1$ to $+13.3$ [11.4; 15.3] at $m = 6$ (Fig.~\ref{fig:main}b), and it also beats telepathy, by 7.6 points [5.8; 9.5]. Full copying is not harmful here, since it beats silence by 7.5 points, but it does worse than partial copying. The time needed to reach the threshold tells the same story. At $w = 1$, $C(6)$ gets there 23.0\% sooner than silence [20.9; 25.1], telepathy 12.5\% sooner [9.8; 15.0] and the matched jump only 3.5\% sooner [1.2; 5.7].
+
+Because the block landscape was built after plain NK came out flat, we checked whether the result depends on its particular construction. We used a second portable family, the additive family, in which there are no blocks. Each variable has a preferred value of its own, which is good whatever the other variables are ($N = 22$, $B = 4000$, 60 landscapes per $w$). The result points the same way. At $w = 0.4$, $C(6)$ beats silence by 6.3 points [2.3; 10.1] and the matched jump by 6.9 [3.6; 10.2], while the jump stays near silence. From $w = 0.7$ onward, in a separate check on 10 landscapes per $w$, silence alone almost always reaches the optimum, and nothing is left to gain. One difference remains. In this family partial content does not separate from full copying ($+3.2$ [$-0.6$; $7.0$]). A plausible reason, which we have not tested, is that here a full copy has nothing to break. In this family each good variable is good on its own, so copying more only adds good variables. On the block landscape, by contrast, a full copy can break a block that the receiver had already solved.
+
+The block results raise an apparent puzzle. The block landscape rewards content because a solved block keeps its value in the receiver. Yet a message of six variables, drawn at random out of twenty, rarely contains all five variables of a block. To resolve this point, we followed every block that a message or a matched jump touched, on the first 100 landscapes. The first finding is that the message itself seldom delivers a whole block. When a message changes something, the receiver lacks on average 1.68 blocks that the sender has solved, but only 0.13 of them are complete in the receiver right after the message. It also breaks 0.11 of the receiver's own solved blocks. What the message does, instead, is bring blocks closer to their solution. The blocks a message touches move on average 0.80 variables closer to their solved configuration [0.78; 0.83], and 1.30 [1.29; 1.31] when the sender had solved them, necessarily so, since the copied values are those of the solved configuration, while those touched by the matched jump move only 0.15 closer [0.13; 0.17]. Counted per message that changes something, the message brings 1.32 blocks closer and pushes 0.28 further away, whereas the jump brings 0.81 closer and pushes 0.62 away.
+
+We then asked whether the message also makes a block easier to finish. To test this, we compared, at each distance from the solution, how often a block is completed after a message and after a matched jump. The two rates differ by less than four percentage points at every distance (point estimates). The answer is therefore negative. Once a block is at a given distance, whether a message or a jump put it there makes little difference, so the message does not make the last steps easier. It only shortens the way to them, and the receiver covers the rest by its own climbing. Finally, we traced where the blocks held at the read-out come from. Under $C(6)$, 20.8\% [20.2; 21.5] of them had received a fragment of a block solved by the sender, which the receiver completed within one exchange, 6.2\% [5.7; 6.7] arrived whole, and a further 0.4\% [0.3; 0.5] were completed by a message from a sender that had not solved them. The remaining 72.6\% [71.8; 73.3] were solved without a fragment in that window. Since fragments completed later also fall into this last group, the 20.8\% is a lower bound. Most blocks are therefore solved by the agents on their own. Still, when the message does help, it mostly brings fragments, about three times as often as whole blocks, which the receiver then completes.
+
+\paragraph{Full copying makes the two agents identical right after each exchange.} On the block landscape, partial copying beats full copying by 7.6 points. The usual explanation, transient diversity, predicts why: full copying makes the two agents alike, so the pair loses what only one of them had found. To see whether this happens here, we counted the solved blocks held at the read-out, by the pair as a whole and by the agent with more blocks (Fig.~\ref{fig:main}c). In silence the two agents together hold 3.14 of the four blocks, while the one with more holds 2.79, so 0.35 blocks per pair are held only by the other agent. Under telepathy this number falls to zero by construction, because the receiver takes the best point of the partner. The two agents then become identical, and the receiver loses the values it had found along its own path. As a result, the agent with more blocks holds no more of them than it does in silence ($+0.01$ [$-0.03$; $0.04$], paired). Partial copying also makes the agents alike, but less so. The message changes only some variables, and on the other variables the receiver keeps the values it had found along its own path. The blocks held only by the weaker agent fall to 0.12 [0.10; 0.14], and at half of the scheduled exchanges over the whole run (49.6\%) the two best points already coincide, against 92\% under telepathy and 9\% under the matched jump. What sets partial copying apart is that the agent with more blocks ends up with more of them than in silence ($+0.16$ [0.12; 0.20]), while the pair as a whole loses little ($-0.07$ [$-0.11$; $-0.04$]).
+
+\looseness=-1 These results show that full copying erases what only one agent held. They do not show, however, that this is why partial copying wins. One candidate explanation is the diversity that partial copying preserves, but, as the counts above show, it preserves little of it. A second candidate lies in how the receiver is moved. Partial copying sends many more messages that actually change something (17 within the budget, against 4 for full copying), and each of them moves the receiver less. On average, a six-variable message breaks 0.11 of the blocks the receiver had already solved, while a full copy breaks 0.22. Still, with only four blocks these counts are coarse. Moreover, telepathy beats silence in success without raising the block count of either agent, so success does not follow the block counts alone. For both reasons, these numbers cannot settle the question.
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig2.pdf}
+\caption{\textbf{Content from a stranger.} The receiver takes $m$ variables of the best point of an independent searcher that never receives anything, instead of the partner's; $X(m)$ copies at every exchange, $X^{+}(m)$ only when the stranger is ahead of the receiver. Own kick $s=3$, $T=50$, 200 landscapes $\times$ 20 pairs; differences paired within landscape, bands are 95\% bootstrap intervals. \textbf{a, d}~Partner's content minus the stranger's, $C(m) - X(m)$. \textbf{b, e}~Stranger minus its matched jump. \textbf{c, f}~Stranger minus silence; the dotted line and band show S3, the baseline added after the first results, in which the pair stays silent but the best point of a free stranger counts for the pair. Top row: plain NK ($w=0$); bottom row: block landscape ($w=1$).}
+\label{fig:stranger}
+\end{figure}
+
+\paragraph{On the block landscape, content helps whoever sends it.} So far, the content has always come from the partner, the agent that searches alongside the receiver and exchanges with it. The advantage of content could therefore depend on the pair itself, for instance on the two agents shaping each other through repeated exchanges, rather than on what a message carries. If what matters is instead that a message carries a good piece of a solution, the source should make no difference. To test this, we let the receiver copy from a stranger agent instead of from its partner. The stranger climbs the same landscape on its own random numbers, one evaluation per turn, and its evaluations are not counted in the pair's budget. The pair still decides who receives exactly as in $C(m)$. The receiver then writes $m$ variables of the stranger's best point, either at every exchange ($X(m)$) or only when the stranger is ahead of it ($X^{+}(m)$), and each condition has its own matched jump, $V_{X}(m)$ and $V_{X^{+}}(m)$, which replay that condition's realized doses as random flips. The stranger, however, is a third searcher, and its evaluations do not count against the pair's budget. Whatever it finds can reach the pair through the message, so part of any advantage could come simply from having three agents search instead of two, rather than from copying. To tell these two possibilities apart, we added a further baseline after the first results, S3 (silence with three searchers). In S3 the pair stays silent, but the stranger searches alongside it and its best point counts for the pair, so S3 has the extra searcher without any copying. Indeed, this baseline alone beats silence by 14.5 points both at $w = 0$ and at $w = 1$ (Fig.~\ref{fig:stranger}c, f). Only what the stranger conditions gain beyond S3 can therefore be credited to copying.
+
+On the block landscape, the stranger's content beats its matched jump at every $m$, by 4.2 to 17.2 points, so it helps through what it carries, just as the partner's does. Up to $m = 6$ it does about as well as the partner's ($C(m) - X(m)$ between $-1.9$ and $+0.9$). At $m = 6$ and $m = 11$ it also beats S3 ($+2.5$ [0.7; 4.3] and $+7.0$ [5.4; 8.6]), so at these sizes its advantage goes beyond that of an extra searcher. At $m = 11$ the stranger even does better than the partner, on both landscapes ($C(11) - X(11) = -7.9$ [$-9.6$; $-6.3$] on the block landscape, $-10.6$ [$-12.6$; $-8.4$] on plain NK). We do not read this as an advantage of strangers, however, because the stranger's search does not count against the pair's budget, whereas the partner's does. On the block landscape, then, content helps whoever sends it, and the partner is not a special source. In other words, what matters is the piece of a solution that a message carries, not the pair it comes from.
+
+\paragraph{On NK, a large message helps by pointing to a peak.} On plain NK the picture is different. There, as we saw above, a partner's content is worth no more than a random jump, because a piece of a solution rarely keeps its value outside the context in which it was found. Yet the stranger's content does beat its matched jump when the message is large ($+4.1$ [2.0; 6.3] at $m = 6$, $+11.1$ [8.8; 13.4] at $m = 11$). To understand why, we traced where the pair's best point at the read-out came from. At $m = 11$, in 29\% of the pairs it is one that the stranger had found and sent. Receiving the stranger's message still does worse than the S3 baseline at every $m$ ($-5.5$ [$-7.4$; $-3.8$] at $m = 11$). Our reading is that a large message from an independent searcher can drop the receiver near a peak the pair has not found, and the receiver climbs to it. The message then works as a pointer to someone else's peak, not as a piece that is good elsewhere. A partner's message cannot do this, because the partner's best point already belongs to the pair. The variant $X^{+}$, in which the receiver copies only when the stranger is ahead of it, gives a similar picture on both landscapes (Fig.~\ref{fig:stranger}), so these results do not depend on copying from a stranger that is behind the receiver. Because the stranger's search is free, this control cannot say whether a partner is a better or a worse source than a stranger of equal cost. One question is left, and it concerns the literature rather than our model: why do other models find an intermediate optimum---a peak of performance at an intermediate level of copying---even where content cannot help?
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig3.pdf}
+\caption{\textbf{Without own exploration, any move of the right size helps.} The agents' own kick is removed ($s=0$), $T=50$, 60 landscapes per $w$ $\times$ 20 pairs. The threshold $h^*$ is the one calibrated with $s=3$, so silence almost never reaches it (2.1\% on plain NK, 3.2\% on the block landscape): silent agents stop on their first peak. Only the contrast between content and matched jump is informative here. Telepathy is plotted at $m=N$. \textbf{a}~Plain NK: content and matched jump rise and fall together. \textbf{b}~Block landscape: content stays above the matched jump.}
+\label{fig:nokick}
+\end{figure}
+
+\paragraph{Without own exploration, any move of the right size helps.} To understand why other models find the intermediate optimum, we went back to a difference between our agents and those of the literature. In several of the models mentioned above, an agent that does not copy either flips one variable and keeps the change only if it improves \citep{lazer2007,campbell2022}, or does not search on its own at all \citep{march1991}. Once such an agent is on a local peak, it can escape only through what it receives. In those models, copying therefore does two things at once, since it brings in part of someone else's solution and it is also the agent's only way off the peak. In our model, by contrast, an agent on a peak can still escape it with its own kick, so the message is never its only way out. Hence, to see whether this difference alone explains the intermediate optimum, we removed the kick ($s = 0$, 60 landscapes per $w$), so that our agents face the same condition as the agents in the literature. Silence then becomes a floor by construction, since a silent agent stops on its first peak (with the threshold calibrated at $s = 3$, silence reaches it in only 2.1\% of the pairs on plain NK and 3.2\% on the block landscape). Here, the informative comparison is therefore the one between the partner's content and a random jump of the same size. In this condition, the intermediate optimum returns at small $m$ (Fig.~\ref{fig:nokick}). Specifically, on plain NK, a three-variable message lifts success from 2.1\% to 15.1\%, but the matched jump does as well at $m = 3$ ($+12.8$ points, against $+13.0$ for content) and better at $m = 6$ ($+11.9$ against $+9.3$). Telepathy, instead, does nothing ($-0.2$), because two identical agents without a kick have nowhere to go. On the block landscape, however, the message stays above the jump ($+5.3$ points at $m = 3$ [3.6; 7.1]).
+
+Overall, our results point to two windows in which partial copying helps. A perturbation window opens when agents lack exploration of their own, and any move of the right size fills it, whether it carries content or not. A content window opens only when part of what one agent knows stays good elsewhere, and in it a partial message of intermediate size beats both the matched jump and full copying.
+
+\section{Discussion}
+
+In this note we asked whether partial copying helps because of what the message carries or merely because it moves the receiver. Either way, copying part of a solution should work better than copying none or all of it. Through content, the receiver takes the useful piece without becoming a copy of the sender, while through the move alone, a jump of the right size lets it escape its peak without turning it into its partner. Seeing this pattern therefore does not show that agents learn from each other, and telling the two effects apart requires a control such as the matched jump we built into our two-agent reduction. With this control in place, we find that the content of a partner's message matters only where part of a solution keeps its value outside the context in which it was found. On plain NK the message does no better than the matched jump, and once the agents' own exploration is removed, any move of the right size reproduces the advantage of partial copying. In models of this kind, the best condition can be rerun with the partner's content replaced by a random jump of the same realized dose, and if the curve survives, the benefit comes from the move, not from the content. The same control may apply wherever a receiver takes only part of what another agent knows, whether it is called imperfect imitation, partial copying, crossover or communication noise.
+
+Our results support the transient-diversity explanation only in a narrower form. According to it, partial copying helps because agents that stay different for longer keep exploring different solutions. On plain NK, where a partner's content cannot help, partial copying wins only when the agents lack a kick of their own, and then only because it moves the receiver. On the block landscape, where content does help, our counts do not show that partial copying wins by keeping the agents different, since under partial copying they too become largely alike. In our model, full copying does no harm either, unlike in much of that literature. Three features of our design may explain this difference. First, we have only two agents, so there is little diversity to lose. Second, each agent has a kick of its own, so the two agents drift apart again after a copy. Third, we measure the best point reached within a budget, rather than the state of the group in the long run. A natural next step is therefore to carry the control to populations of agents on networks, the regime in which full copying is reported to do harm, and ask whether the advantage of partial copying there comes from content, from the move or from preserved diversity.
+
+Our result on plain NK is also relevant to that of \citet{csaszar2010}. In their NK model with $K = 10$ and a long horizon, imitating a few variables of the best agent improved performance, yet their agents, like those in several of the models mentioned above, have no kick of their own and can escape a local peak only by imitating. This is the condition in which our matched jump yields the same advantage as the message, so part of their benefit may come from the escape, a role of imitation they themselves had noted, rather than from the variables copied, although copying the same best agent again and again may still give content a role there.
+
+These conclusions emerged within the conditions and parameters we tested. In particular, the stranger searches for free, so it cannot be compared with a partner of equal cost, and our agents know nothing beyond their position and their best point, so for them integrating a message means only keeping their other variables. Another step, closer to the literature, would be to run the matched jump on the published models discussed above.
+
+The note started from a question about communication between individuals, and the stretch from individuals to bit strings is admittedly a long one. Within these limits, our model shows that telepathy makes the two agents identical right after each exchange, so the pair loses whatever only one of them held. A lossy message, by contrast, does not make the receiver a copy of the sender but brings it closer to what the sender has found, and the receiver covers the rest by its own search. As the block landscape shows, the content of the message still matters when part of a solution keeps its value outside the context in which it was found. Yet in our model, the loss itself may not be what keeps the two agents distinct. One possible interpretation, which we have not tested directly, is that what keeps them distinct is the receiver's own exploration, which would work in two ways. The first is that, after a message, the receiver goes on climbing and kicking on its own, so it soon drifts away from the sender again. The second is that the receiver holds the values it had already found by its own search, the path it has traveled so far. A partial copy changes only some of these values and therefore leaves the rest of that path in place, whereas a full copy replaces them all with the sender's, and the path is lost. If this reading holds, the value of a lossy exchange lies less in what it drops than in the room it leaves for the receiver's own search. Lossless exchange is not only a thought experiment, since copies of an artificial model can share their state exactly, and the model suggests asking what such systems lose when they learn only from each other.
+
+To bring the question back to communication between individuals, one would at least have to move from bit strings to agents that compress what they know into a common syntax and rebuild meaning from what they receive. This effort comes from the receiver and may itself let it escape the local peak it had settled on. Language models offer a natural testbed for this step, because they go through the same passage as individuals, in a form much closer to theirs than bit strings. Each model compresses what it holds into a common syntax when it writes, and rebuilds a state of its own from what it reads. Language models already exchange messages in this way, as in multi-agent debate \citep{du2024} and in tasks that split information between agents \citep{li2026}. The matched jump would become a message as long as the real one but with no useful content, which changes what the receiver holds without telling it anything, and the stranger would become a genuine clue taken from a different problem. Comparing the real message with these two could then distinguish and quantify how much of the help comes from the content and how much from the move. Stretching back to the broader idea that prompted the question, our results may suggest that, beyond the content a message carries, at least two things deserve attention. The first is that each individual's own path matters. Where an individual stands depends on how it got there, that is, on what it found along its own search. What a lossy exchange leaves partially intact is precisely this path, whereas a telepathic exchange overwrites it completely with the partner's. The second is that a message does not act only through what it carries, and receiving one from a partner may also work as a kick, shaking the receiver off familiar ground and imposing a sort of change of context.
+
+\paragraph{Code and data.} The simulator is written in C with a Python driver. Nineteen automated tests cover the search, the exchange rules, the dose replay, the stranger and the measures on NK landscapes. The block generator is checked by an assertion that the global optimum has every block solved, and the silent condition was checked against two independent implementations on plain NK. All figures and numbers are regenerated from the scripts in the repository with fixed seeds. The standard run (\texttt{reproduce.sh}) covers the block-family runs, the stranger control, the measurement of fragments, the figures and the counts, and takes under a minute on a 12-core laptop. The ten further NK settings are regenerated with \texttt{reproduce.sh -{}-map} in six to twelve minutes, and their raw output (about 300 MB) is not stored in the repository. The additive family is not part of the standard run, takes longer and is regenerated with \texttt{reproduce.sh -{}-additive}. A kick-size check ($s = 1$--$5$, on 60 independent landscapes) gives the same picture as the main runs at $s = 3$ and is regenerated with \texttt{reproduce.sh -{}-kick-size}. The measurement of fragments reads the existing trace of the simulator without changing it, and checks that success and block counts match the stored results. The code is available at \url{https://github.com/mrEg0n/dose-matched-jump}.
+
+\section*{Use of AI tools}
+The research question and the idea of the dose-matched control come from the author. Claude (Anthropic) was used, through claude.ai and Claude Code and under the author's direction, to write much of the code, and it also contributed to the wording and structure of the text. The author reviewed every line and every aspect of the work and takes full responsibility for its content.
+
+\begin{thebibliography}{14}\setlength\itemsep{0.1em}\small
+
+\bibitem[Boroomand and Smaldino(2023)]{boroomand2023}
+A.~Boroomand and P.~E. Smaldino.
+\newblock Superiority bias and communication noise can enhance collective problem solving.
+\newblock \emph{Journal of Artificial Societies and Social Simulation}, 26(3):14, 2023.
+\newblock doi:10.18564/jasss.5154.
+
+\bibitem[Campbell et~al.(2022)]{campbell2022}
+C.~M. Campbell, E.~J. Izquierdo, and R.~L. Goldstone.
+\newblock Partial copying and the role of diversity in social learning performance.
+\newblock \emph{Collective Intelligence}, 1(1), 2022.
+\newblock doi:10.1177/26339137221081849.
+
+\bibitem[Csaszar and Siggelkow(2010)]{csaszar2010}
+F.~A. Csaszar and N.~Siggelkow.
+\newblock How much to copy? {D}eterminants of effective imitation breadth.
+\newblock \emph{Organization Science}, 21(3):661--676, 2010.
+\newblock doi:10.1287/orsc.1090.0477.
+
+\bibitem[Du et~al.(2024)]{du2024}
+Y.~Du, S.~Li, A.~Torralba, J.~B. Tenenbaum, and I.~Mordatch.
+\newblock Improving factuality and reasoning in language models through multiagent debate.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine Learning}, volume 235 of \emph{Proceedings of Machine Learning Research}, pages 11733--11763. PMLR, 2024.
+
+\bibitem[Jones(1995)]{jones1995}
+T.~Jones.
+\newblock Crossover, macromutation, and population-based search.
+\newblock In L.~Eshelman, editor, \emph{Proceedings of the Sixth International Conference on Genetic Algorithms}, pages 73--80. Morgan Kaufmann, 1995.
+
+\bibitem[Kauffman(1993)]{kauffman1993}
+S.~A. Kauffman.
+\newblock \emph{The Origins of Order}.
+\newblock Oxford University Press, 1993.
+
+\bibitem[Kauffman and Levin(1987)]{kauffman1987}
+S.~Kauffman and S.~Levin.
+\newblock Towards a general theory of adaptive walks on rugged landscapes.
+\newblock \emph{Journal of Theoretical Biology}, 128(1):11--45, 1987.
+\newblock doi:10.1016/S0022-5193(87)80029-2.
+
+\bibitem[Lazer and Friedman(2007)]{lazer2007}
+D.~Lazer and A.~Friedman.
+\newblock The network structure of exploration and exploitation.
+\newblock \emph{Administrative Science Quarterly}, 52(4):667--694, 2007.
+\newblock doi:10.2189/asqu.52.4.667.
+
+\bibitem[Li et~al.(2026)]{li2026}
+Y.~Li, A.~Naito, and H.~Shirado.
+\newblock Systematic failures in collective reasoning under distributed information in multi-agent LLMs.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine Learning}, volume 306 of \emph{Proceedings of Machine Learning Research}, pages 69250--69268. PMLR, 2026.
+\newblock arXiv:2505.11556.
+
+\bibitem[March(1991)]{march1991}
+J.~G. March.
+\newblock Exploration and exploitation in organizational learning.
+\newblock \emph{Organization Science}, 2(1):71--87, 1991.
+\newblock doi:10.1287/orsc.2.1.71.
+
+\bibitem[Martin et~al.(1991)]{martin1991}
+O.~Martin, S.~W. Otto, and E.~W. Felten.
+\newblock Large-step {M}arkov chains for the traveling salesman problem.
+\newblock \emph{Complex Systems}, 5(3):299--326, 1991.
+
+\bibitem[Mitchell et~al.(1992)]{mitchell1992}
+M.~Mitchell, S.~Forrest, and J.~H. Holland.
+\newblock The royal road for genetic algorithms: fitness landscapes and {GA} performance.
+\newblock In F.~J. Varela and P.~Bourgine, editors, \emph{Toward a Practice of Autonomous Systems: Proceedings of the First European Conference on Artificial Life}, pages 245--254. MIT Press, 1992.
+
+\bibitem[Posen et~al.(2013)]{posen2013}
+H.~E. Posen, J.~Lee, and S.~Yi.
+\newblock The power of imperfect imitation.
+\newblock \emph{Strategic Management Journal}, 34(2):149--164, 2013.
+\newblock doi:10.1002/smj.2007.
+
+\bibitem[Smaldino et~al.(2024)]{smaldino2024}
+P.~E. Smaldino, C.~Moser, A.~P{\'e}rez~Vel{\'i}lla, and M.~Werling.
+\newblock Maintaining transient diversity is a general principle for improving collective problem solving.
+\newblock \emph{Perspectives on Psychological Science}, 19(2):454--464, 2024.
+\newblock doi:10.1177/17456916231180100.
+
+\end{thebibliography}
+\end{document}

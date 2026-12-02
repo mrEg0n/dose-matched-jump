@@ -1,0 +1,16 @@
+__pycache__/
+*.so
+model/reviewers/statistics/s_only
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+.DS_Store
+model/note/note.pdf
+*.bbl
+*.blg
+model/results/nk_map/
+model/results/portable/block_b5_replica1/fragments.json
+model/results/portable/block_b5_kick[1-9]/per_landscape.json
+model/results/portable/block_b5/per_landscape.json

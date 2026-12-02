@@ -2,6 +2,8 @@
 
 Andrea Pedroni, methods note, December 2026. **[Read the note (PDF)](Pedroni_2026_dose-matched_jump.pdf)**
 
+DOI: [10.5281/zenodo.24751127](https://doi.org/10.5281/zenodo.24751127)
+
 ## Abstract
 
 Communication between two individuals is always lossy, and the loss is usually counted as a cost. Nonetheless, models of collective search suggest that this loss can make cooperation more effective. In those models, sharing part of a solution often beats sharing all of it, and the usual explanation is transient diversity. A message that carries only part of a solution, however, not only brings information from the sender but also moves the receiver away from where it stood. How much of the advantage of partial sharing comes from the content of the message and how much from the move remains unclear. In this methods note, we separate the two in a minimal model of two hill-climbing agents, pairing every partial copy with a random jump of the same size. On a plain NK landscape with high epistasis, where a piece of a solution rarely keeps its value elsewhere, the sender's content adds nothing to the jump. On a landscape of separable blocks, by contrast, it beats both the jump and full copying. The advantage of partial copying returns, even on plain NK, once the agents can no longer escape a peak on their own, and there a random jump of the same size yields the same advantage. This dose-matched jump is thus a cheap control for models of this kind. More broadly, our results suggest that a lossy exchange may help not only through what it carries, but also by shaking the receiver off familiar ground when it cannot escape a peak on its own.
